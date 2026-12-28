@@ -1,0 +1,385 @@
+{
+  "common": {
+    "signIn": "Sign In",
+    "uploadFailed": "Upload failed",
+    "createBusinessProfile": "Create Business Profile",
+    "viewStorefront": "View Storefront",
+    "remove": "Remove",
+    "removing": "Removing...",
+    "language": {
+      "label": "Language",
+      "english": "English",
+      "hindi": "हिंदी",
+      "switchToEnglish": "Switch to English",
+      "switchToHindi": "Switch to Hindi"
+    },
+    "alertBanner": {
+      "title": "New order notifications",
+      "on": "Notifications are on for this browser while you’re signed in. Click an alert to open the order.",
+      "off": "Get the order number, item count and total on this device, even when the dashboard is closed.",
+      "tab": "Checking for new orders every 20 seconds while this page stays open.",
+      "useTab": "Get alerts while this page is open",
+      "enable": "Enable notifications",
+      "disable": "Turn off notifications",
+      "busy": "Updating…",
+      "unsupported": "Use a browser that supports notifications over HTTPS or localhost. On iPhone, add the site to your Home Screen and open it there.",
+      "blocked": "Notifications are blocked. Allow them in this browser’s site settings, then reload this page.",
+      "error": "Couldn’t connect to browser notifications. Please try again."
+    },
+    "sellerOrders": {
+      "loading": "Loading shop orders...",
+      "unauth": {
+        "title": "Sign in to manage shop orders",
+        "description": "Use your mobile number to view and manage incoming pickup orders."
+      },
+      "noStore": {
+        "message": "Set up your business profile first before managing orders."
+      },
+      "deactivated": {
+        "message": "Your storefront has been deactivated. Order management is disabled."
+      },
+      "header": {
+        "title": "Shop Orders",
+        "subtitle": "Accept incoming orders within 24 hours, mark them ready for pickup, and message customers on WhatsApp.",
+        "count": "{count} orders",
+        "refresh": "Refresh"
+      },
+      "filters": {
+        "ALL": "All",
+        "PENDING": "Pending",
+        "ACCEPTED": "Accepted",
+        "READY": "Ready",
+        "COMPLETED": "Completed",
+        "CANCELLED": "Cancelled",
+        "QUOTED": "Quoted"
+      },
+      "statuses": {
+        "PENDING": "Pending",
+        "QUOTED": "Quoted",
+        "ACCEPTED": "Accepted",
+        "READY": "Ready for Pickup",
+        "COMPLETED": "Completed",
+        "CANCELLED": "Cancelled"
+      },
+      "paymentStatuses": {
+        "UNPAID": "Unpaid",
+        "ADVANCE_PAID": "Advance Paid",
+        "PAID": "Paid"
+      },
+      "paymentPolicies": {
+        "FULL_ON_PICKUP": "Pay Full on Pickup",
+        "ADVANCE_PERCENT": "{percent}% Advance Upfront + Rest on Pickup",
+        "FULL_UPFRONT": "100% Upfront (UPI)"
+      },
+      "errors": {
+        "loadFailed": "Unable to load shop orders.",
+        "orderNotFound": "Order not found.",
+        "actionFailed": "Unable to update order. Please refresh and try again.",
+        "expiredGone": "This order has already expired after 24 hours.",
+        "conflict": "Order state changed. Refreshing latest details.",
+        "blockFailed": "Failed to block customer.",
+        "unblockFailed": "Failed to unblock customer.",
+        "blockedLoadFailed": "Unable to load blocked customers list.",
+        "phoneOrIdRequired": "Enter a valid 10-digit Indian mobile number to block."
+      },
+      "messages": {
+        "accepted": "Order accepted! Customer can now see pickup details.",
+        "ready": "Order marked as ready for pickup.",
+        "completed": "Order marked as completed!",
+        "cancelled": "Order cancelled.",
+        "paymentUpdated": "Payment details updated.",
+        "customerBlocked": "Customer blocked and any pending orders from them were cancelled.",
+        "customerBlockedWithCount": "Customer blocked. {count} pending order(s) auto-cancelled.",
+        "customerUnblocked": "Customer unblocked."
+      },
+      "empty": {
+        "all": "No orders yet. Share your storefront link on WhatsApp to start receiving orders!",
+        "filtered": "No orders found for this status."
+      },
+      "card": {
+        "itemCount": "{count} item(s)",
+        "createdAt": "Placed: {time}",
+        "expiresAt": "Accept before: {time}",
+        "pickupTime": "Pickup: {time}",
+        "total": "Total",
+        "viewManage": "View & Manage",
+        "loadMore": "Load More Orders",
+        "loadingMore": "Loading..."
+      },
+      "detail": {
+        "backToOrders": "← Back to Orders",
+        "orderHeading": "Order {orderNumber}",
+        "customerSection": "Customer Details",
+        "customerName": "Customer",
+        "customerPhone": "Pickup number (customer-provided)",
+        "messageOnWhatsapp": "Message customer on WhatsApp",
+        "whatsappPrefill": "Namaste! Regarding your order {orderNumber} at {shopName}: ",
+        "itemsSection": "Order Items",
+        "itemQuantity": "Qty: {qty}",
+        "pickupTimeLabel": "Preferred Pickup Time",
+        "notesLabel": "Customer Notes",
+        "noNotes": "No special notes",
+        "paymentSection": "Payment Breakdown",
+        "policyLabel": "Payment Policy",
+        "totalLabel": "Order Total",
+        "upfrontLabel": "Upfront Amount",
+        "remainingLabel": "Remaining on Pickup",
+        "paymentStatusLabel": "Payment Status",
+        "markUnpaid": "Mark Unpaid",
+        "markAdvancePaid": "Mark Advance Paid",
+        "markPaid": "Mark Paid",
+        "confirmReceipt": "{status}? Confirm only after checking the money received. This cannot be reversed here.",
+        "refundNoteLabel": "Refund / Payment Note (optional)",
+        "refundNotePlaceholder": "e.g. Advance ₹150 refunded via UPI on 14 Dec",
+        "saveRefundNote": "Save Note",
+        "noPaymentsDisclaimer": "UdyamSaheli does not hold or refund payments. Handle all UPI collections and refunds directly with the customer.",
+        "actionsSection": "Order Actions",
+        "acceptOrder": "Accept Order",
+        "accepting": "Accepting...",
+        "markReady": "Mark Ready for Pickup",
+        "markingReady": "Updating...",
+        "markCompleted": "Mark Completed",
+        "completing": "Completing...",
+        "cancelSectionTitle": "Cancel Order",
+        "cancelReasonLabel": "Cancellation Reason (shown to customer)",
+        "cancelReasonPlaceholder": "e.g. Ingredients unavailable today",
+        "cancelOrder": "Cancel Order",
+        "cancelling": "Cancelling...",
+        "cancelledInfo": "Cancelled by {actor}",
+        "cancelledActors": {
+          "CUSTOMER": "Customer",
+          "SELLER": "Seller",
+          "SYSTEM": "System (24h expired)"
+        },
+        "cancelReasonDisplay": "Reason: {reason}",
+        "timelineSection": "Timestamps & Alert Status",
+        "expiresAt": "Accept before: {time}",
+        "acceptedAt": "Accepted: {time}",
+        "readyAt": "Ready: {time}",
+        "completedAt": "Completed: {time}",
+        "cancelledAt": "Cancelled: {time}",
+        "blockCustomerHeading": "Block This Customer",
+        "blockCustomerHint": "Blocked customers can no longer place orders at your shop, and any pending orders from them are automatically cancelled.",
+        "blockReasonPlaceholder": "Reason (optional, e.g. Repeated no-show)",
+        "blockCustomerButton": "Block Customer",
+        "blocking": "Blocking...",
+        "wrongRoleNotice": "This is your personal purchase order, not a shop order.",
+        "viewAsCustomer": "View in Customer Orders"
+      },
+      "blocked": {
+        "heading": "Blocked Customers",
+        "subtitle": "Customers blocked by account or phone number cannot place new orders at your shop.",
+        "phonePlaceholder": "10-digit mobile number to block",
+        "reasonPlaceholder": "Reason (optional)",
+        "blockButton": "Block Number",
+        "blocking": "Blocking...",
+        "empty": "No blocked customers.",
+        "reasonLabel": "Reason: {reason}",
+        "noReason": "No reason noted",
+        "blockedAt": "Blocked on {time}",
+        "unblock": "Unblock",
+        "unblocking": "Unblocking..."
+      }
+    }
+  },
+  "nav": {
+    "backToHome": "← UdyamSaheli",
+    "studioTitle": "Seller Studio",
+    "ariaLabel": "Seller Studio Navigation",
+    "profile": "Business Profile",
+    "products": "My Products",
+    "gallery": "Work Gallery",
+    "orders": "Orders"
+  },
+  "profile": {
+    "loading": "Loading your shop profile...",
+    "unauth": {
+      "title": "Sign in to manage your shop",
+      "description": "Use your mobile number to create or manage your UdyamSaheli storefront."
+    },
+    "header": {
+      "titleEdit": "Business Profile",
+      "titleCreate": "Start Your Shop",
+      "subtitle": "Fill in your shop details once to get your shareable link.",
+      "viewPublicStore": "View Public Store"
+    },
+    "messages": {
+      "coverUploaded": "Cover image uploaded! Save your profile to apply.",
+      "saved": "Business profile saved!",
+      "whatsappCodeSent": "6-digit code sent to {phone}",
+      "whatsappVerified": "WhatsApp verified. You can now save your shop details."
+    },
+    "errors": {
+      "coverUploadFailed": "Cover upload failed",
+      "saveFailed": "Could not save storefront",
+      "saveUnexpected": "Save failed",
+      "loadProfile": "Unable to load your profile. Reload the page to try again.",
+      "templateRequired": "WhatsApp verification needs an approved Twilio template (21654). Contact support before requesting another code.",
+      "whatsappSendFailed": "Failed to send WhatsApp code",
+      "whatsappVerifyFailed": "Verification failed"
+    },
+    "fields": {
+      "shopNameLabel": "Shop Name *",
+      "shopNamePlaceholder": "e.g. Meera's Rasoi",
+      "categoryLabel": "Category *",
+      "descriptionLabel": "What is your shop about?",
+      "descriptionPlaceholder": "Describe your homemade products, specialty, or preparation hygiene...",
+      "localityLabel": "Locality / Area *",
+      "localityPlaceholder": "Malviya Nagar, Jaipur",
+      "landmarkLabel": "Landmark",
+      "landmarkPlaceholder": "Near Central Park",
+      "pincodeLabel": "Pincode *",
+      "pincodePlaceholder": "302017",
+      "fullAddressLabel": "Full Pickup Address *",
+      "fullAddressPlaceholder": "House/Flat No, Street, Building",
+      "paymentPolicyLabel": "Payment Policy",
+      "advancePercentLabel": "Advance % (1–99)",
+      "upiIdLabel": "UPI ID (Optional / Required for Advance)",
+      "upiIdPlaceholder": "name@upi",
+      "fssaiLabel": "FSSAI Number (Optional for Food Sellers)",
+      "fssaiPlaceholder": "14-digit FSSAI number",
+      "coverPhotoLabel": "Shop cover photo",
+      "saveFirst": "Save your shop first to enable orders.",
+      "uploadCover": "Upload cover photo",
+      "replaceCover": "Change cover photo",
+      "uploadingCover": "Compressing & uploading...",
+      "acceptingOrdersLabel": "Accepting Orders",
+      "acceptingOrdersVerifyHint": "(Verify your WhatsApp number below first)"
+    },
+    "categories": {
+      "FOOD_SPICES": "Food & Spices",
+      "BAKERY_SWEETS": "Bakery & Sweets",
+      "CLOTHING_TEXTILES": "Clothing & Textiles",
+      "HANDMADE_CRAFTS": "Handmade & Crafts",
+      "HOME_DECOR": "Home Decor",
+      "BEAUTY_WELLNESS": "Beauty & Wellness",
+      "OTHER": "Other"
+    },
+    "locationVisibility": {
+      "heading": "Address Privacy Setting",
+      "homeBasedTitle": "Home-Based (Private):",
+      "homeBasedDescription": "Shows only Locality & Pincode publicly. Exact address unlocks after you accept an order.",
+      "publicShopTitle": "Public Shop / Stall:",
+      "publicShopDescription": "Displays your full pickup address directly on your store page."
+    },
+    "paymentPolicies": {
+      "FULL_ON_PICKUP": "Pay Full on Pickup",
+      "ADVANCE_PERCENT": "Advance % Upfront + Rest on Pickup",
+      "FULL_UPFRONT": "100% Upfront (UPI)"
+    },
+    "actions": {
+      "saving": "Saving...",
+      "update": "Update Business Profile",
+      "create": "Create Shop"
+    },
+    "whatsapp": {
+      "intro": "Verify your +91 WhatsApp number to continue to your shop details.",
+      "heading": "Verify your WhatsApp number",
+      "verifiedBadge": "Verified: {phone}",
+      "unverifiedBadge": "Not Verified Yet",
+      "step1Label": "Step 1:",
+      "step1Text": "Join the WhatsApp sandbox from the number you want to verify.",
+      "step2Label": "Step 2:",
+      "step2Text": "Enter your WhatsApp number below, request a 6-digit code, and enter it to verify.",
+      "phonePlaceholder": "10-digit Indian mobile number",
+      "trialIntro": "Enter your +91 number. You’ll send a short verification message from WhatsApp.",
+      "continue": "Continue with WhatsApp",
+      "trialInstructions": "Send the exact message below from {phone} to {sender} within 10 minutes. Only send it to verify your own shop. Then return here to check it.",
+      "openChat": "Open WhatsApp",
+      "checkMessage": "I sent it · Check now",
+      "checking": "Checking…",
+      "waitForMessage": "We haven’t received the message yet. Check the sending number and message, wait a few seconds, then check again.",
+      "sendCode": "Send 6-Digit Code",
+      "codePlaceholder": "Enter 6-digit code",
+      "verifyButton": "Verify WhatsApp"
+    }
+  },
+  "products": {
+    "loading": "Loading products...",
+    "unauth": {
+      "message": "Please sign in to manage products."
+    },
+    "noStore": {
+      "message": "Set up your business profile first before adding products."
+    },
+    "header": {
+      "title": "My Products"
+    },
+    "errors": {
+      "uploadFailed": "Image upload failed",
+      "invalidPrice": "Enter a valid price in ₹ (at least ₹1)",
+      "addFailed": "Failed to add product"
+    },
+    "form": {
+      "heading": "Add a New Product",
+      "titlePlaceholder": "Product name",
+      "pricePlaceholder": "Price in ₹ (e.g. 250)",
+      "unitPlaceholder": "Unit (e.g. 500g jar, piece)",
+      "descriptionPlaceholder": "Short description...",
+      "inStock": "In Stock",
+      "madeToOrder": "Made to Order",
+      "uploading": "Uploading...",
+      "submit": "Add Product"
+    },
+    "card": {
+      "pricePerUnit": "₹{price} / {unit}",
+      "inStock": "In Stock",
+      "madeToOrder": "Made to Order",
+      "outOfStock": "Out of Stock"
+    }
+  },
+  "gallery": {
+    "loading": "Loading work gallery...",
+    "unauth": {
+      "message": "Please sign in to manage your work gallery."
+    },
+    "deactivated": {
+      "message": "Your storefront has been deactivated. Work gallery edits are disabled."
+    },
+    "noStore": {
+      "message": "Set up your business profile first before adding work gallery photos."
+    },
+    "header": {
+      "title": "Work Gallery",
+      "countBadge": "{count} / {max}"
+    },
+    "privacyReminder": {
+      "title": "Privacy reminder:",
+      "body": "Avoid house numbers, nameplates, or street signs in your photos. Visible photos appear on your public storefront."
+    },
+    "messages": {
+      "added": "Photo added to your work gallery.",
+      "removed": "Photo removed from your work gallery."
+    },
+    "errors": {
+      "loadFailed": "Unable to load your work gallery.",
+      "loadRetry": "Unable to load your work gallery. Please try again.",
+      "maxPhotosReached": "Maximum {max} work photos allowed per shop.",
+      "uploadFailed": "Gallery image upload failed",
+      "photoRequired": "Please upload a photo before adding it to your gallery.",
+      "addFailed": "Failed to add work photo",
+      "removeFailed": "Failed to remove photo"
+    },
+    "form": {
+      "heading": "Add a Work Photo",
+      "choosePhotoLabel": "Choose Photo (JPEG, PNG, or WebP)",
+      "uploading": "Compressing and uploading photo...",
+      "previewAlt": "Uploaded gallery preview",
+      "uploadedReady": "Photo uploaded and ready to add to gallery.",
+      "captionLabel": "Caption (optional, max 200 characters)",
+      "captionPlaceholder": "e.g. Hand-embroidered festive kurta set",
+      "adding": "Adding...",
+      "submit": "Add to Gallery",
+      "capReachedHint": "You have reached the {max}-photo limit. Remove a photo to add another."
+    },
+    "empty": "No work photos yet. Upload samples of your craft, packaging, or custom orders to showcase your work.",
+    "card": {
+      "imageAltFallback": "Work gallery photo",
+      "previewUnavailableOffline": "Preview unavailable offline",
+      "noCaption": "No caption",
+      "hiddenByModeration": "Hidden by moderation",
+      "removeAriaWithCaption": "Remove photo: {caption}",
+      "removeAriaDefault": "Remove work photo"
+    }
+  }
+}

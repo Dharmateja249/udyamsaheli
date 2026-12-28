@@ -32,6 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+/test-results/
+/playwright-report/
+/marketplace-test-report.html
+/extreme_edge_case_evaluation_report.md
 
 # vercel
 .vercel

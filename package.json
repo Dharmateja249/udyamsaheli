@@ -6,21 +6,51 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postinstall": "prisma generate",
+    "test": "vitest run",
+    "check:staging": "node scripts/check-staging.mjs",
+    "test:watch": "vitest",
+    "test:step0": "vitest run tests/step0",
+    "test:slice1a": "vitest run tests/slice1a",
+    "test:slice1b": "vitest run tests/slice1b",
+    "test:slice2a": "vitest run tests/slice2a",
+    "test:extreme": "vitest run tests/extreme",
+    "test:e2e": "playwright test",
+    "db:generate": "prisma generate",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.13.0",
+    "@prisma/client": "^6.19.3",
+    "@supabase/supabase-js": "^2.120.0",
+    "libphonenumber-js": "^1.13.18",
     "next": "16.5.1",
+    "next-intl": "^4.17.2",
+    "prisma": "^6.19.3",
+    "qrcode": "^1.5.4",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sharp": "^0.35.6",
+    "svix": "^2.11.2",
+    "web-push": "^4.0.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/web-push": "^3.6.4",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^5.1.2"
   }
 }

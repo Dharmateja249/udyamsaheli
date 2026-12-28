@@ -1,0 +1,358 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum StoreCategory {
+  FOOD_SPICES
+  BAKERY_SWEETS
+  CLOTHING_TEXTILES
+  HANDMADE_CRAFTS
+  HOME_DECOR
+  BEAUTY_WELLNESS
+  OTHER
+}
+
+enum LocationVisibility {
+  HOME_BASED
+  PUBLIC_SHOP
+}
+
+enum PaymentPolicy {
+  FULL_ON_PICKUP
+  ADVANCE_PERCENT
+  FULL_UPFRONT
+}
+
+enum OrderType {
+  STANDARD
+  BULK
+}
+
+enum FulfillmentType {
+  PICKUP
+  DELIVERY
+}
+
+enum PaymentStatus {
+  UNPAID
+  ADVANCE_PAID
+  PAID
+}
+
+enum OrderStatus {
+  PENDING
+  QUOTED
+  ACCEPTED
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+enum CancelledBy {
+  CUSTOMER
+  SELLER
+  SYSTEM
+}
+
+enum NotificationChannel {
+  WHATSAPP
+}
+
+enum NotificationStatus {
+  QUEUED
+  SENDING
+  SENT
+  DELIVERED
+  FAILED
+}
+
+enum ReportTargetType {
+  STOREFRONT
+  USER
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+}
+
+model User {
+  id               String    @id @default(cuid())
+  clerkUserId      String    @unique
+  name             String    @default("")
+  loginPhone       String?
+  lastClerkEventAt DateTime?
+  deletedAt        DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  // Seller onboarding is independent of the Clerk login phone.
+  pendingWhatsappNumber String?
+  whatsappCodeHash String?
+  whatsappCodeExpiresAt DateTime?
+  whatsappCodeAttempts Int @default(0)
+  sellerWhatsappNumber String?
+  sellerVerifiedAt DateTime?
+
+  storefront Storefront?
+  orders     Order[]           @relation("CustomerOrders")
+  blockedAt  BlockedCustomer[] @relation("BlockedUser")
+  reports    Report[]          @relation("UserReports")
+
+  @@index([loginPhone])
+  @@map("users")
+}
+
+model SellerPushJob {
+  orderId String
+  endpoint String
+  sessionId String
+  attempts Int @default(0)
+  due DateTime @default(now())
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  subscription SellerPushSubscription @relation(fields: [endpoint], references: [endpoint], onDelete: Cascade)
+
+  @@id([orderId, endpoint])
+  @@index([due])
+  @@map("seller_push_jobs")
+}
+
+model SellerPushSubscription {
+  jobs SellerPushJob[]
+  endpoint     String     @id
+  storefrontId String
+  storefront   Storefront @relation(fields: [storefrontId], references: [id], onDelete: Cascade)
+  sessionId    String
+  p256dh       String
+  auth         String
+  locale       String     @default("en")
+  createdAt    DateTime   @default(now())
+
+  @@index([storefrontId])
+  @@map("seller_push_subscriptions")
+}
+
+model Storefront {
+  pushSubscriptions SellerPushSubscription[]
+  id                    String             @id @default(cuid())
+  userId                String             @unique
+  user                  User               @relation(fields: [userId], references: [id], onDelete: Restrict)
+  slug                  String             @unique
+  name                  String
+  category              StoreCategory      @default(OTHER)
+  locationVisibility    LocationVisibility @default(HOME_BASED)
+  locality              String
+  landmark              String             @default("")
+  pincode               String
+  fullAddress           String
+  whatsappNumber        String?            @unique
+  whatsappVerifiedAt    DateTime?
+  pendingWhatsappNumber String?
+  whatsappCodeHash      String?
+  whatsappCodeExpiresAt DateTime?
+  whatsappCodeAttempts  Int                @default(0)
+  pickupEnabled         Boolean            @default(true)
+  deliveryFees          Json               @default("[]")
+  acceptingOrders       Boolean            @default(false)
+  acceptsBulkOrders     Boolean            @default(false)
+  bulkOrderNote         String?
+  paymentPolicy         PaymentPolicy      @default(FULL_ON_PICKUP)
+  advancePercent        Int?
+  upiId                 String?
+  fssaiNumber           String?
+  coverImageKey         String?
+  description           String             @default("")
+  orderCounter          Int                @default(0)
+  isActive              Boolean            @default(true)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  products         Product[]
+  workPhotos       WorkPhoto[]
+  orders           Order[]
+  blockedCustomers BlockedCustomer[]
+
+  @@map("storefronts")
+}
+
+model Product {
+  id            String     @id @default(cuid())
+  storefrontId  String
+  storefront    Storefront @relation(fields: [storefrontId], references: [id], onDelete: Cascade)
+  title         String
+  description   String     @default("")
+  pricePaise    Int
+  unit          String     @default("piece")
+  imageKey      String?
+  inStock       Boolean    @default(true)
+  isMadeToOrder Boolean    @default(false)
+  deletedAt     DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  orderItems OrderItem[]
+
+  @@index([storefrontId, deletedAt])
+  @@map("products")
+}
+
+model WorkPhoto {
+  id           String     @id @default(cuid())
+  storefrontId String
+  storefront   Storefront @relation(fields: [storefrontId], references: [id], onDelete: Cascade)
+  imageKey     String
+  caption      String     @default("")
+  isHidden     Boolean    @default(false)
+  mediaSyncPending Boolean @default(false)
+  createdAt    DateTime   @default(now())
+
+  @@index([storefrontId, createdAt])
+  @@map("work_photos")
+}
+
+model Order {
+  pushJobs SellerPushJob[]
+  id                     String          @id @default(cuid())
+  storefrontId           String
+  storefront             Storefront      @relation(fields: [storefrontId], references: [id], onDelete: Restrict)
+  customerId             String
+  customer               User            @relation("CustomerOrders", fields: [customerId], references: [id], onDelete: Restrict)
+  orderNumber            Int
+  idempotencyKey         String
+  payloadHash            String
+  orderType              OrderType       @default(STANDARD)
+  fulfillmentType        FulfillmentType @default(PICKUP)
+  deliveryAddress        String?
+  deliveryPincode        String?
+  deliveryFeePaise       Int             @default(0)
+  bulkDetails            String?
+  customerName           String
+  customerPhone          String
+  preferredPickupTime    String?
+  notes                  String          @default("")
+  paymentPolicySnapshot  PaymentPolicy
+  advancePercentSnapshot Int?
+  fullAddressSnapshot    String?
+  landmarkSnapshot       String?
+  whatsappNumberSnapshot String?
+  upiIdSnapshot          String?
+  totalPaise             Int?
+  upfrontPaise           Int?
+  remainingPaise         Int?
+  paymentStatus          PaymentStatus   @default(UNPAID)
+  status                 OrderStatus     @default(PENDING)
+  quoteExpiresAt         DateTime?
+  expiresAt              DateTime
+  acceptedAt             DateTime?
+  readyAt                DateTime?
+  completedAt            DateTime?
+  cancelledAt            DateTime?
+  cancelledBy            CancelledBy?
+  cancelReason           String?
+  refundNote             String?
+  createdAt              DateTime        @default(now())
+  updatedAt              DateTime        @updatedAt
+
+  paymentEvents PaymentEvent[]
+  items         OrderItem[]
+  notifications OrderNotification[]
+
+  @@unique([storefrontId, orderNumber])
+  @@unique([customerId, idempotencyKey])
+  @@index([storefrontId, status, createdAt])
+  @@index([storefrontId, status, customerId])
+  @@index([status, expiresAt])
+  @@map("orders")
+}
+
+model PaymentEvent {
+  id            String        @id @default(cuid())
+  orderId       String
+  order         Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  sellerUserId  String
+  previous      PaymentStatus
+  confirmed     PaymentStatus
+  receivedPaise Int
+  createdAt     DateTime      @default(now())
+
+  @@index([orderId, createdAt])
+  @@map("payment_events")
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      String
+  product        Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  titleSnapshot  String
+  unitPricePaise Int
+  quantity       Int
+
+  @@index([orderId])
+  @@map("order_items")
+}
+
+model OrderNotification {
+  id                String              @id @default(cuid())
+  orderId           String
+  order             Order               @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  channel           NotificationChannel @default(WHATSAPP)
+  providerMessageId String?             @unique
+  status            NotificationStatus  @default(QUEUED)
+  attempts          Int                 @default(0)
+  nextRetryAt       DateTime?
+  notifiedAt        DateTime?
+  lastError         String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  @@index([orderId])
+  @@index([status, nextRetryAt])
+  @@map("order_notifications")
+}
+
+model BlockedCustomer {
+  id            String     @id @default(cuid())
+  storefrontId  String
+  storefront    Storefront @relation(fields: [storefrontId], references: [id], onDelete: Cascade)
+  customerId    String
+  customer      User       @relation("BlockedUser", fields: [customerId], references: [id], onDelete: Cascade)
+  customerPhone String
+  reason        String     @default("")
+  createdAt     DateTime   @default(now())
+
+  @@unique([storefrontId, customerId])
+  @@index([storefrontId, customerPhone])
+  @@map("blocked_customers")
+}
+
+model Report {
+  id         String           @id @default(cuid())
+  reporterId String
+  reporter   User             @relation("UserReports", fields: [reporterId], references: [id], onDelete: Restrict)
+  targetType ReportTargetType
+  targetId   String
+  reason     String
+  status     ReportStatus     @default(OPEN)
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  @@unique([reporterId, targetType, targetId])
+  @@map("reports")
+}
+
+model RateLimit {
+  key         String   @id
+  count       Int      @default(0)
+  windowStart DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("rate_limits")
+}
